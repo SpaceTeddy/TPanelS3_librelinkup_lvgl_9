@@ -337,33 +337,33 @@ void update_sensor_valid_progress_bar(ProgressBarUI *ui, int remaining_raw)
     // from inside a deeply-nested bar update added redundant redraw work and
     // an extra reentry point into LVGL on every bar transition.
     if (sensor_expired) {
-        lv_obj_add_flag(ui->label, LV_OBJ_FLAG_HIDDEN);
+        lv_obj_set_hidden(ui->label, true);
         return;
     }
 
     // Normal labels
     if (ui->total_blocks == BLOCKS_VALID_14DAYS || ui->total_blocks == BLOCKS_VALID_15DAYS) {
         lv_label_set_text_fmt(ui->label, "Sensor exp. in %d days", remaining);
-        lv_obj_add_flag(hourBar.label, LV_OBJ_FLAG_HIDDEN);
-        lv_obj_add_flag(minuteBar.label, LV_OBJ_FLAG_HIDDEN);
+        lv_obj_set_hidden(hourBar.label, true);
+        lv_obj_set_hidden(minuteBar.label, true);
     } else if (ui->total_blocks == BLOCKS_VALID_HOURS) {
-        lv_obj_add_flag(dayBar14.label, LV_OBJ_FLAG_HIDDEN);
-        lv_obj_add_flag(dayBar15.label, LV_OBJ_FLAG_HIDDEN);
-        lv_obj_add_flag(minuteBar.label, LV_OBJ_FLAG_HIDDEN);
+        lv_obj_set_hidden(dayBar14.label, true);
+        lv_obj_set_hidden(dayBar15.label, true);
+        lv_obj_set_hidden(minuteBar.label, true);
         lv_label_set_text_fmt(ui->label, "Sensor exp. in %d hours", remaining);
     } else if (ui->total_blocks == BLOCKS_VALID_MINUTES) {
-        lv_obj_add_flag(dayBar14.label, LV_OBJ_FLAG_HIDDEN);
-        lv_obj_add_flag(dayBar15.label, LV_OBJ_FLAG_HIDDEN);
-        lv_obj_add_flag(hourBar.label, LV_OBJ_FLAG_HIDDEN);
+        lv_obj_set_hidden(dayBar14.label, true);
+        lv_obj_set_hidden(dayBar15.label, true);
+        lv_obj_set_hidden(hourBar.label, true);
         lv_label_set_text_fmt(ui->label, "Sensor exp. in %d minutes", remaining);
     }
 
     // remaining==0 but not expired (if you ever need that behavior)
     if (remaining <= 0) {
         lv_label_set_text(ui->label, "");
-        lv_obj_add_flag(ui->label, LV_OBJ_FLAG_HIDDEN);
+        lv_obj_set_hidden(ui->label, true);
     } else {
-        lv_obj_clear_flag(ui->label, LV_OBJ_FLAG_HIDDEN);
+        lv_obj_set_hidden(ui->label, false);
     }
     // No lv_timer_handler() here either - the main loop pumps LVGL.
 }
@@ -382,29 +382,29 @@ void switch_sensor_valid_progress_bar(ProgressBarUI *ui)
 {
     // Hide all bars and labels with NULL checks
     if (dayBar14.bar != NULL) {
-        lv_obj_add_flag(dayBar14.bar, LV_OBJ_FLAG_HIDDEN);
+        lv_obj_set_hidden(dayBar14.bar, true);
     }
     if (dayBar15.bar != NULL) {
-        lv_obj_add_flag(dayBar15.bar, LV_OBJ_FLAG_HIDDEN);
+        lv_obj_set_hidden(dayBar15.bar, true);
     }
     if (hourBar.bar != NULL) {
-        lv_obj_add_flag(hourBar.bar, LV_OBJ_FLAG_HIDDEN);
+        lv_obj_set_hidden(hourBar.bar, true);
     }
     if (minuteBar.bar != NULL) {
-        lv_obj_add_flag(minuteBar.bar, LV_OBJ_FLAG_HIDDEN);
+        lv_obj_set_hidden(minuteBar.bar, true);
     }
 
     if (dayBar14.label != NULL) {
-        lv_obj_add_flag(dayBar14.label, LV_OBJ_FLAG_HIDDEN);
+        lv_obj_set_hidden(dayBar14.label, true);
     }
     if (dayBar15.label != NULL) {
-        lv_obj_add_flag(dayBar15.label, LV_OBJ_FLAG_HIDDEN);
+        lv_obj_set_hidden(dayBar15.label, true);
     }
     if (hourBar.label != NULL) {
-        lv_obj_add_flag(hourBar.label, LV_OBJ_FLAG_HIDDEN);
+        lv_obj_set_hidden(hourBar.label, true);
     }
     if (minuteBar.label != NULL) {
-        lv_obj_add_flag(minuteBar.label, LV_OBJ_FLAG_HIDDEN);
+        lv_obj_set_hidden(minuteBar.label, true);
     }
 
     if (ui == NULL || ui->bar == NULL) {
@@ -413,24 +413,24 @@ void switch_sensor_valid_progress_bar(ProgressBarUI *ui)
 
     // Show the selected bar and its label
     if (ui->bar == dayBar14.bar) {
-        lv_obj_clear_flag(dayBar14.bar, LV_OBJ_FLAG_HIDDEN);
+        lv_obj_set_hidden(dayBar14.bar, false);
         if (dayBar14.label != NULL) {
-            lv_obj_clear_flag(dayBar14.label, LV_OBJ_FLAG_HIDDEN);
+            lv_obj_set_hidden(dayBar14.label, false);
         }
     } else if (ui->bar == dayBar15.bar) {
-        lv_obj_clear_flag(dayBar15.bar, LV_OBJ_FLAG_HIDDEN);
+        lv_obj_set_hidden(dayBar15.bar, false);
         if (dayBar15.label != NULL) {
-            lv_obj_clear_flag(dayBar15.label, LV_OBJ_FLAG_HIDDEN);
+            lv_obj_set_hidden(dayBar15.label, false);
         }
     } else if (ui->bar == hourBar.bar) {
-        lv_obj_clear_flag(hourBar.bar, LV_OBJ_FLAG_HIDDEN);
+        lv_obj_set_hidden(hourBar.bar, false);
         if (hourBar.label != NULL) {
-            lv_obj_clear_flag(hourBar.label, LV_OBJ_FLAG_HIDDEN);
+            lv_obj_set_hidden(hourBar.label, false);
         }
     } else if (ui->bar == minuteBar.bar) {
-        lv_obj_clear_flag(minuteBar.bar, LV_OBJ_FLAG_HIDDEN);
+        lv_obj_set_hidden(minuteBar.bar, false);
         if (minuteBar.label != NULL) {
-            lv_obj_clear_flag(minuteBar.label, LV_OBJ_FLAG_HIDDEN);
+            lv_obj_set_hidden(minuteBar.label, false);
         }
     }
 }
@@ -488,10 +488,10 @@ void update_chart_valid_values(ProgressBarUI *ui, int value)
         update_sensor_valid_progress_bar(&minuteBar, -1);
 
         // optional: all labels hidden
-        lv_obj_add_flag(dayBar14.label,   LV_OBJ_FLAG_HIDDEN);
-        lv_obj_add_flag(dayBar15.label,   LV_OBJ_FLAG_HIDDEN);
-        lv_obj_add_flag(hourBar.label,    LV_OBJ_FLAG_HIDDEN);
-        lv_obj_add_flag(minuteBar.label,  LV_OBJ_FLAG_HIDDEN);
+        lv_obj_set_hidden(dayBar14.label, true);
+        lv_obj_set_hidden(dayBar15.label, true);
+        lv_obj_set_hidden(hourBar.label, true);
+        lv_obj_set_hidden(minuteBar.label, true);
 
         return;
     }
@@ -525,7 +525,7 @@ void update_chart_valid_values(ProgressBarUI *ui, int value)
 void ui_Welcome_screen_init(void)
 {
     ui_Welcome_screen = lv_obj_create(NULL);
-    lv_obj_clear_flag(ui_Welcome_screen, LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_set_scrollable(ui_Welcome_screen, false);
     lv_obj_set_style_bg_color(ui_Welcome_screen, lv_color_black(), LV_PART_MAIN);
 
     lv_obj_t *ui_Img_WelcomeLogo = lv_image_create(ui_Welcome_screen);
@@ -561,7 +561,7 @@ void ui_Welcome_screen_init(void)
 void ui_Main_screen_init(void)
 {
     ui_Main_screen = lv_obj_create(NULL);
-    lv_obj_clear_flag(ui_Main_screen, LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_set_scrollable(ui_Main_screen, false);
     lv_obj_set_style_bg_color(ui_Main_screen, lv_color_black(), LV_PART_MAIN);
 
     // Main glucose value display
@@ -601,7 +601,7 @@ void ui_Main_screen_init(void)
                                                       UI_COLOR_WHITE, API_ACTIVITY_WIDTH, LV_ALIGN_CENTER, 100, -180);
     if (ui_Label_LiebreViewAPIActivity != NULL) {
         lv_label_set_text(ui_Label_LiebreViewAPIActivity, "*");
-        lv_obj_add_flag(ui_Label_LiebreViewAPIActivity, LV_OBJ_FLAG_HIDDEN);
+        lv_obj_set_hidden(ui_Label_LiebreViewAPIActivity, true);
     }
     
     // Chart limit labels
@@ -631,7 +631,7 @@ void ui_Main_screen_init(void)
     lv_chart_set_point_count(ui_Chart_Glucose_5Min, TOTAL_CHART_POINTS);
     lv_chart_set_type(ui_Chart_Glucose_5Min, LV_CHART_TYPE_LINE);
     lv_chart_set_div_line_count(ui_Chart_Glucose_5Min, 5, 5);
-    lv_obj_clear_flag(ui_Chart_Glucose_5Min, LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_set_scrollable(ui_Chart_Glucose_5Min, false);
     
     // Add chart data series
     glucoseValueSeries_upperlimit = lv_chart_add_series(ui_Chart_Glucose_5Min, lv_palette_main(LV_PALETTE_ORANGE), LV_CHART_AXIS_PRIMARY_Y);
@@ -642,7 +642,7 @@ void ui_Main_screen_init(void)
 
     // Circle marker for last graph value
     ui_Chart_Glucose_5Min_last_point_marker = lv_obj_create(ui_Chart_Glucose_5Min);
-    lv_obj_add_flag(ui_Chart_Glucose_5Min_last_point_marker, LV_OBJ_FLAG_HIDDEN);
+    lv_obj_set_hidden(ui_Chart_Glucose_5Min_last_point_marker, true);
     lv_obj_set_size(ui_Chart_Glucose_5Min_last_point_marker, 15, 15);
     lv_obj_set_style_bg_color(ui_Chart_Glucose_5Min_last_point_marker, lv_palette_main(LV_PALETTE_GREEN), 0);
     lv_obj_set_style_radius(ui_Chart_Glucose_5Min_last_point_marker, LV_RADIUS_CIRCLE, 0);
@@ -655,8 +655,8 @@ void ui_Main_screen_init(void)
     // in main.cpp positions and reveals them, chart_touch_release_cb() hides them again.
 
     ui_Chart_Cursor_Line = lv_obj_create(ui_Chart_Glucose_5Min);
-    lv_obj_add_flag(ui_Chart_Cursor_Line, LV_OBJ_FLAG_HIDDEN);
-    lv_obj_clear_flag(ui_Chart_Cursor_Line, LV_OBJ_FLAG_CLICKABLE);
+    lv_obj_set_hidden(ui_Chart_Cursor_Line, true);
+    lv_obj_set_clickable(ui_Chart_Cursor_Line, false);
     lv_obj_set_size(ui_Chart_Cursor_Line, 2, CHART_HEIGHT);
     lv_obj_set_style_bg_color(ui_Chart_Cursor_Line, lv_color_white(), 0);
     lv_obj_set_style_bg_opa(ui_Chart_Cursor_Line, LV_OPA_50, 0);
@@ -664,8 +664,8 @@ void ui_Main_screen_init(void)
     lv_obj_set_style_radius(ui_Chart_Cursor_Line, 0, 0);
 
     ui_Chart_Cursor_Dot = lv_obj_create(ui_Chart_Glucose_5Min);
-    lv_obj_add_flag(ui_Chart_Cursor_Dot, LV_OBJ_FLAG_HIDDEN);
-    lv_obj_clear_flag(ui_Chart_Cursor_Dot, LV_OBJ_FLAG_CLICKABLE);
+    lv_obj_set_hidden(ui_Chart_Cursor_Dot, true);
+    lv_obj_set_clickable(ui_Chart_Cursor_Dot, false);
     lv_obj_set_size(ui_Chart_Cursor_Dot, 14, 14);
     lv_obj_set_style_bg_color(ui_Chart_Cursor_Dot, lv_color_white(), 0);
     lv_obj_set_style_radius(ui_Chart_Cursor_Dot, LV_RADIUS_CIRCLE, 0);
@@ -673,8 +673,8 @@ void ui_Main_screen_init(void)
     lv_obj_set_style_border_width(ui_Chart_Cursor_Dot, 3, 0);
 
     ui_Chart_Cursor_Time_Label = lv_label_create(ui_Chart_Glucose_5Min);
-    lv_obj_add_flag(ui_Chart_Cursor_Time_Label, LV_OBJ_FLAG_HIDDEN);
-    lv_obj_clear_flag(ui_Chart_Cursor_Time_Label, LV_OBJ_FLAG_CLICKABLE);
+    lv_obj_set_hidden(ui_Chart_Cursor_Time_Label, true);
+    lv_obj_set_clickable(ui_Chart_Cursor_Time_Label, false);
     lv_obj_set_style_text_font(ui_Chart_Cursor_Time_Label, &JetBrainsMonoLight16, 0);
     lv_obj_set_style_text_color(ui_Chart_Cursor_Time_Label, lv_color_hex(0x9A9488), 0);
     lv_obj_set_style_text_align(ui_Chart_Cursor_Time_Label, LV_TEXT_ALIGN_CENTER, 0);
@@ -708,13 +708,13 @@ void ui_Main_screen_init(void)
                                                  0x4488FF, 400, LV_ALIGN_CENTER, 0, 228);
     if (ui_Label_FWUpdateHint != NULL) {
         lv_label_set_text(ui_Label_FWUpdateHint, "");
-        lv_obj_add_flag(ui_Label_FWUpdateHint, LV_OBJ_FLAG_HIDDEN);
+        lv_obj_set_hidden(ui_Label_FWUpdateHint, true);
         // Tapping the hint opens the firmware info screen (handler in main.cpp).
         // Labels are not clickable by default; the extended click area gives this
         // 16 pt text a finger-sized target without changing how it looks. It also
         // stops a tap here from reaching the main screen's brightness toggle,
         // which is intended.
-        lv_obj_add_flag(ui_Label_FWUpdateHint, LV_OBJ_FLAG_CLICKABLE);
+        lv_obj_set_clickable(ui_Label_FWUpdateHint, true);
         lv_obj_set_ext_click_area(ui_Label_FWUpdateHint, 24);
     }
 }
@@ -732,7 +732,7 @@ void ui_Main_screen_init(void)
 void ui_Debug_screen_init(void)
 {
     ui_Debug_screen = lv_obj_create(NULL);
-    lv_obj_clear_flag(ui_Debug_screen, LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_set_scrollable(ui_Debug_screen, false);
     lv_obj_set_style_bg_color(ui_Debug_screen, lv_color_black(), LV_PART_MAIN);
 
     // ── Title ───────────────────────────────────────────────────────────────
@@ -846,7 +846,7 @@ void ui_Debug_screen_init(void)
 void ui_Login_screen_init(void)
 {
     ui_Login_screen = lv_obj_create(NULL);
-    lv_obj_clear_flag(ui_Login_screen, LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_set_scrollable(ui_Login_screen, false);
     lv_obj_set_style_bg_color(ui_Login_screen, lv_color_black(), LV_PART_MAIN);
 
     // Login screen title
@@ -899,7 +899,7 @@ void ui_Login_screen_init(void)
 void ui_FWUpdate_screen_init(void)
 {
     ui_FWUpdate_screen = lv_obj_create(NULL);
-    lv_obj_clear_flag(ui_FWUpdate_screen, LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_set_scrollable(ui_FWUpdate_screen, false);
     lv_obj_set_style_bg_color(ui_FWUpdate_screen, lv_color_black(), LV_PART_MAIN);
 
     // Progress ring, mirroring the sensor-warmup screen (ui_warmup_screen() in
@@ -914,7 +914,7 @@ void ui_FWUpdate_screen_init(void)
         lv_arc_set_range(ui_Arc_FWUpdate, 0, 100);
         lv_arc_set_value(ui_Arc_FWUpdate, 0);
         lv_obj_remove_style(ui_Arc_FWUpdate, NULL, LV_PART_KNOB);
-        lv_obj_clear_flag(ui_Arc_FWUpdate, LV_OBJ_FLAG_CLICKABLE);
+        lv_obj_set_clickable(ui_Arc_FWUpdate, false);
 
         lv_obj_set_style_arc_color(ui_Arc_FWUpdate, lv_color_hex(UI_COLOR_RING_TRACK), LV_PART_MAIN);
         lv_obj_set_style_arc_width(ui_Arc_FWUpdate, 14, LV_PART_MAIN);
@@ -1010,7 +1010,7 @@ static lv_obj_t* create_fwinfo_button(lv_obj_t *parent, const char *text, lv_coo
 void ui_FWInfo_screen_init(void)
 {
     ui_FWInfo_screen = lv_obj_create(NULL);
-    lv_obj_clear_flag(ui_FWInfo_screen, LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_set_scrollable(ui_FWInfo_screen, false);
     lv_obj_set_style_bg_color(ui_FWInfo_screen, lv_color_black(), LV_PART_MAIN);
 
     ui_Label_FWInfoTitle = create_styled_label(ui_FWInfo_screen, &JetBrainsMonoLight32,
@@ -1063,7 +1063,7 @@ static lv_obj_t* create_debug_toggle_button(lv_obj_t *parent, const char *text, 
     }
     lv_obj_set_size(btn, 100, 64);
     lv_obj_align(btn, LV_ALIGN_CENTER, x_offset, 150);
-    lv_obj_add_flag(btn, LV_OBJ_FLAG_CHECKABLE);
+    lv_obj_set_checkable(btn, true);
 
     lv_obj_set_style_bg_color(btn, lv_color_hex(UI_COLOR_RING_TRACK), LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_border_color(btn, lv_color_hex(UI_COLOR_ACCENT), LV_PART_MAIN | LV_STATE_DEFAULT);

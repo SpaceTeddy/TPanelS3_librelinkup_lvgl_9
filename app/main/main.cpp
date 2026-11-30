@@ -693,7 +693,7 @@ static void ta_event_cb(lv_event_t *e)
 
     if (code == LV_EVENT_READY || code == LV_EVENT_CANCEL)
     {
-        lv_obj_add_flag(ui_kb, LV_OBJ_FLAG_HIDDEN); // Hide keyboard
+        lv_obj_set_hidden(ui_kb, true); // Hide keyboard
     }
 }
 
@@ -866,9 +866,9 @@ static bool s_header_shows_cursor = false;
  */
 static void chart_cursor_hide(void)
 {
-    lv_obj_add_flag(ui_Chart_Cursor_Line, LV_OBJ_FLAG_HIDDEN);
-    lv_obj_add_flag(ui_Chart_Cursor_Dot, LV_OBJ_FLAG_HIDDEN);
-    lv_obj_add_flag(ui_Chart_Cursor_Time_Label, LV_OBJ_FLAG_HIDDEN);
+    lv_obj_set_hidden(ui_Chart_Cursor_Line, true);
+    lv_obj_set_hidden(ui_Chart_Cursor_Dot, true);
+    lv_obj_set_hidden(ui_Chart_Cursor_Time_Label, true);
 
     s_cursor_index   = -1;
     s_cursor_visible = false;
@@ -1059,14 +1059,14 @@ static void touch_event_cb(lv_event_t *e)
     if (line_x < 0) line_x = 0;
     if (line_x > content_w - 2) line_x = content_w - 2;
     lv_obj_set_pos(ui_Chart_Cursor_Line, line_x, 0);
-    lv_obj_clear_flag(ui_Chart_Cursor_Line, LV_OBJ_FLAG_HIDDEN);
+    lv_obj_set_hidden(ui_Chart_Cursor_Line, false);
 
     // --- Dot on the curve at the touched point ---
     lv_obj_set_style_border_color(ui_Chart_Cursor_Dot,
                                   out_of_range ? lv_palette_main(LV_PALETTE_RED)
                                                : lv_palette_main(LV_PALETTE_GREEN), 0);
     lv_obj_set_pos(ui_Chart_Cursor_Dot, point_x - 7, point_y - 7);
-    lv_obj_clear_flag(ui_Chart_Cursor_Dot, LV_OBJ_FLAG_HIDDEN);
+    lv_obj_set_hidden(ui_Chart_Cursor_Dot, false);
 
     // --- Touched value into the main glucose header ---
     // The delta line keeps its meaning while scrubbing: it reports the touched
@@ -1103,7 +1103,7 @@ static void touch_event_cb(lv_event_t *e)
     if (time_x < 0) time_x = 0;
     if (time_x > content_w - time_w) time_x = content_w - time_w;
     lv_obj_set_pos(ui_Chart_Cursor_Time_Label, time_x, CHART_HEIGHT - 41);
-    lv_obj_clear_flag(ui_Chart_Cursor_Time_Label, LV_OBJ_FLAG_HIDDEN);
+    lv_obj_set_hidden(ui_Chart_Cursor_Time_Label, false);
 
     // Raising the objects reorders the parent's child list and invalidates
     // them; once per touch is enough, doing it per move was pure overhead.
@@ -1261,7 +1261,7 @@ void handle_invalid_timestamp()
     lv_chart_set_all_value(ui_Chart_Glucose_5Min, glucoseValueSeries_last, LV_CHART_POINT_NONE);
     
     // Hide last point marker since current measurement is not valid
-    lv_obj_add_flag(ui_Chart_Glucose_5Min_last_point_marker, LV_OBJ_FLAG_HIDDEN);
+    lv_obj_set_hidden(ui_Chart_Glucose_5Min_last_point_marker, true);
     
     // Refresh chart to show limit lines and data points
     lv_obj_invalidate(ui_Chart_Glucose_5Min);
@@ -2775,7 +2775,7 @@ void setup()
     //     [](lv_event_t *event)
     //     {
     //         lv_keyboard_set_textarea(ui_kb, ui_ta_email);
-    //         lv_obj_clear_flag(ui_kb, LV_OBJ_FLAG_HIDDEN);
+    //         lv_obj_set_hidden(ui_kb, false);
     //     },
     //     LV_EVENT_FOCUSED,
     //     NULL
@@ -2786,7 +2786,7 @@ void setup()
     //     [](lv_event_t *event)
     //     {
     //         lv_keyboard_set_textarea(ui_kb, ui_ta_password);
-    //         lv_obj_clear_flag(ui_kb, LV_OBJ_FLAG_HIDDEN);
+    //         lv_obj_set_hidden(ui_kb, false);
     //     },
     //     LV_EVENT_FOCUSED,
     //     NULL

@@ -106,12 +106,12 @@ static void highlight_last_point()
     // Hide marker if no valid value exists
     if (last_value == LV_CHART_POINT_NONE || last_value == 0)
     {
-        lv_obj_add_flag(ui_Chart_Glucose_5Min_last_point_marker, LV_OBJ_FLAG_HIDDEN);
+        lv_obj_set_hidden(ui_Chart_Glucose_5Min_last_point_marker, true);
         return;
     }
     else
     {
-        lv_obj_clear_flag(ui_Chart_Glucose_5Min_last_point_marker, LV_OBJ_FLAG_HIDDEN);
+        lv_obj_set_hidden(ui_Chart_Glucose_5Min_last_point_marker, false);
     }
 
     // Set marker color based on glucose range
@@ -172,9 +172,9 @@ void lcd_status_indication(bool on_off, uint8_t color)
     if (ui_Label_LiebreViewAPIActivity != NULL)
     {
         if (on_off)
-            lv_obj_clear_flag(ui_Label_LiebreViewAPIActivity, LV_OBJ_FLAG_HIDDEN);
+            lv_obj_set_hidden(ui_Label_LiebreViewAPIActivity, false);
         else
-            lv_obj_add_flag(ui_Label_LiebreViewAPIActivity, LV_OBJ_FLAG_HIDDEN);
+            lv_obj_set_hidden(ui_Label_LiebreViewAPIActivity, true);
     }
     lv_timer_handler();
     delay(5);
@@ -632,9 +632,9 @@ void ui_update_fw_hint()
         } else {
             lv_label_set_text(ui_Label_FWUpdateHint, "FW update available");
         }
-        lv_obj_clear_flag(ui_Label_FWUpdateHint, LV_OBJ_FLAG_HIDDEN);
+        lv_obj_set_hidden(ui_Label_FWUpdateHint, false);
     } else {
-        lv_obj_add_flag(ui_Label_FWUpdateHint, LV_OBJ_FLAG_HIDDEN);
+        lv_obj_set_hidden(ui_Label_FWUpdateHint, true);
     }
 }
 
@@ -783,19 +783,19 @@ static void warmup_arc_set_active(bool active)
 {
     if (active)
     {
-        lv_obj_clear_flag(ui_Arc_SensorWarmup, LV_OBJ_FLAG_HIDDEN);
-        lv_obj_clear_flag(ui_Label_SensorWarmupTitle, LV_OBJ_FLAG_HIDDEN);
-        lv_obj_clear_flag(ui_Label_SensorWarmupTime, LV_OBJ_FLAG_HIDDEN);
+        lv_obj_set_hidden(ui_Arc_SensorWarmup, false);
+        lv_obj_set_hidden(ui_Label_SensorWarmupTitle, false);
+        lv_obj_set_hidden(ui_Label_SensorWarmupTime, false);
 
-        lv_obj_add_flag(ui_Label_GlucoseValue, LV_OBJ_FLAG_HIDDEN);
-        lv_obj_add_flag(ui_Label_GlucoseDelta, LV_OBJ_FLAG_HIDDEN);
-        lv_obj_add_flag(ui_Label_GlucoseTrendArrow, LV_OBJ_FLAG_HIDDEN);
-        lv_obj_add_flag(ui_Label_GlucoseTrendMessage, LV_OBJ_FLAG_HIDDEN);
-        lv_obj_add_flag(ui_Chart_Glucose_5Min, LV_OBJ_FLAG_HIDDEN);
-        lv_obj_add_flag(ui_Chart_Glucose_5Min_last_point_marker, LV_OBJ_FLAG_HIDDEN);
-        lv_obj_add_flag(ui_Chart_x_label_start, LV_OBJ_FLAG_HIDDEN);
-        lv_obj_add_flag(ui_Chart_x_label_middle, LV_OBJ_FLAG_HIDDEN);
-        lv_obj_add_flag(ui_Chart_x_label_end, LV_OBJ_FLAG_HIDDEN);
+        lv_obj_set_hidden(ui_Label_GlucoseValue, true);
+        lv_obj_set_hidden(ui_Label_GlucoseDelta, true);
+        lv_obj_set_hidden(ui_Label_GlucoseTrendArrow, true);
+        lv_obj_set_hidden(ui_Label_GlucoseTrendMessage, true);
+        lv_obj_set_hidden(ui_Chart_Glucose_5Min, true);
+        lv_obj_set_hidden(ui_Chart_Glucose_5Min_last_point_marker, true);
+        lv_obj_set_hidden(ui_Chart_x_label_start, true);
+        lv_obj_set_hidden(ui_Chart_x_label_middle, true);
+        lv_obj_set_hidden(ui_Chart_x_label_end, true);
 
         // Sensor-validity block bar (day/hour/minute) is a separate widget
         // group below the chart; NULL hides all of them at once.
@@ -803,18 +803,18 @@ static void warmup_arc_set_active(bool active)
     }
     else
     {
-        lv_obj_add_flag(ui_Arc_SensorWarmup, LV_OBJ_FLAG_HIDDEN);
-        lv_obj_add_flag(ui_Label_SensorWarmupTitle, LV_OBJ_FLAG_HIDDEN);
-        lv_obj_add_flag(ui_Label_SensorWarmupTime, LV_OBJ_FLAG_HIDDEN);
+        lv_obj_set_hidden(ui_Arc_SensorWarmup, true);
+        lv_obj_set_hidden(ui_Label_SensorWarmupTitle, true);
+        lv_obj_set_hidden(ui_Label_SensorWarmupTime, true);
 
-        lv_obj_clear_flag(ui_Label_GlucoseValue, LV_OBJ_FLAG_HIDDEN);
-        lv_obj_clear_flag(ui_Label_GlucoseDelta, LV_OBJ_FLAG_HIDDEN);
-        lv_obj_clear_flag(ui_Label_GlucoseTrendArrow, LV_OBJ_FLAG_HIDDEN);
-        lv_obj_clear_flag(ui_Label_GlucoseTrendMessage, LV_OBJ_FLAG_HIDDEN);
-        lv_obj_clear_flag(ui_Chart_Glucose_5Min, LV_OBJ_FLAG_HIDDEN);
-        lv_obj_clear_flag(ui_Chart_x_label_start, LV_OBJ_FLAG_HIDDEN);
-        lv_obj_clear_flag(ui_Chart_x_label_middle, LV_OBJ_FLAG_HIDDEN);
-        lv_obj_clear_flag(ui_Chart_x_label_end, LV_OBJ_FLAG_HIDDEN);
+        lv_obj_set_hidden(ui_Label_GlucoseValue, false);
+        lv_obj_set_hidden(ui_Label_GlucoseDelta, false);
+        lv_obj_set_hidden(ui_Label_GlucoseTrendArrow, false);
+        lv_obj_set_hidden(ui_Label_GlucoseTrendMessage, false);
+        lv_obj_set_hidden(ui_Chart_Glucose_5Min, false);
+        lv_obj_set_hidden(ui_Chart_x_label_start, false);
+        lv_obj_set_hidden(ui_Chart_x_label_middle, false);
+        lv_obj_set_hidden(ui_Chart_x_label_end, false);
         // Block bar visibility is left to the next draw_chart_sensor_valid()
         // call (runs every fetch cycle, same cycle that changes sensor_state
         // away from SENSOR_STARTING) — it already picks the correct bar.
@@ -883,7 +883,7 @@ void ui_warmup_screen()
     lv_arc_set_range(ui_Arc_SensorWarmup, 0, 100);
     lv_arc_set_value(ui_Arc_SensorWarmup, 100); // countdown starts full
     lv_obj_remove_style(ui_Arc_SensorWarmup, NULL, LV_PART_KNOB); // pure progress ring, no handle
-    lv_obj_clear_flag(ui_Arc_SensorWarmup, LV_OBJ_FLAG_CLICKABLE);
+    lv_obj_set_clickable(ui_Arc_SensorWarmup, false);
 
     lv_obj_set_style_arc_color(ui_Arc_SensorWarmup, lv_color_hex(UI_COLOR_RING_TRACK), LV_PART_MAIN);
     lv_obj_set_style_arc_width(ui_Arc_SensorWarmup, 14, LV_PART_MAIN);
@@ -903,9 +903,9 @@ void ui_warmup_screen()
     lv_obj_align(ui_Label_SensorWarmupTime, LV_ALIGN_CENTER, 0, 20);
     lv_label_set_text(ui_Label_SensorWarmupTime, "60:00");
 
-    lv_obj_add_flag(ui_Arc_SensorWarmup, LV_OBJ_FLAG_HIDDEN);
-    lv_obj_add_flag(ui_Label_SensorWarmupTitle, LV_OBJ_FLAG_HIDDEN);
-    lv_obj_add_flag(ui_Label_SensorWarmupTime, LV_OBJ_FLAG_HIDDEN);
+    lv_obj_set_hidden(ui_Arc_SensorWarmup, true);
+    lv_obj_set_hidden(ui_Label_SensorWarmupTitle, true);
+    lv_obj_set_hidden(ui_Label_SensorWarmupTime, true);
 
     lv_timer_create(warmup_arc_tick_cb, 1000, NULL);
 }
